@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn thi Kinh tế lượng 1 – Hệ thống học & luyện thi đại học</title>
+  <meta name="description" content="Nền tảng ôn thi Kinh tế lượng 1 toàn diện: 4 chương lý thuyết chuẩn Wooldridge & NEU, kho công thức, flashcard, 80 câu trắc nghiệm, 80 bài tự luận 6 bước và thi thử đại học." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <!-- Mobile topbar -->
+    <header class="mobile-header">
+      <button class="icon-btn" id="mobile-menu-btn" aria-label="Mở menu điều hướng">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="mobile-brand">Kinh tế lượng 1</div>
+      <button class="icon-btn" id="mobile-theme-btn" aria-label="Đổi giao diện sáng tối"></button>
+    </header>
+
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Điều hướng chính">
+      <div class="sidebar-header">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true">β̂</div>
+          <div>
+            <div class="brand-title">Kinh tế lượng 1</div>
+            <div class="brand-sub">Wooldridge 5e & NEU</div>
+          </div>
+        </div>
+        <button class="icon-btn" id="theme-toggle-btn" title="Chuyển chế độ sáng/tối" aria-label="Chuyển chế độ sáng/tối"></button>
+      </div>
+
+      <!-- Overall progress -->
+      <div class="sidebar-progress">
+        <div class="progress-row">
+          <span class="progress-label">Tiến độ ôn tập</span>
+          <span class="progress-pct" id="global-progress-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="global-progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <div class="nav-group-label">Không gian học</div>
+          <button class="nav-item active" data-route="dashboard">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            <span>Trang tổng quan</span>
+          </button>
+          <button class="nav-item" data-route="formulas">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 4H6l6 8-6 8h12"/></svg>
+            <span>Kho công thức</span>
+          </button>
+          <button class="nav-item" data-route="flashcards">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span>Flashcard chủ động</span>
+          </button>
+          <button class="nav-item" data-route="practice">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>Luyện tập (3 chế độ)</span>
+          </button>
+          <button class="nav-item" data-route="exam">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+            <span>Thi thử đại học</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Hệ thống 4 chương</div>
+          <button class="nav-item chapter-nav" data-route="chapter-1">
+            <span class="chap-badge">C1</span>
+            <span class="chap-text">Tổng quan KTL</span>
+            <span class="chap-dot" id="chap-dot-1"></span>
+          </button>
+          <button class="nav-item chapter-nav" data-route="chapter-2">
+            <span class="chap-badge">C2</span>
+            <span class="chap-text">Hồi quy hai biến</span>
+            <span class="chap-dot" id="chap-dot-2"></span>
+          </button>
+          <button class="nav-item chapter-nav" data-route="chapter-3">
+            <span class="chap-badge">C3</span>
+            <span class="chap-text">Hồi quy bội</span>
+            <span class="chap-dot" id="chap-dot-3"></span>
+          </button>
+          <button class="nav-item chapter-nav" data-route="chapter-4">
+            <span class="chap-badge">C4</span>
+            <span class="chap-text">Suy diễn thống kê</span>
+            <span class="chap-dot" id="chap-dot-4"></span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="study-timer-chip" title="Thời gian học phiên hiện tại">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+          <span>Học hôm nay: <strong id="sidebar-study-time">0 phút</strong></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="main-content" tabindex="-1">
+      <div class="content-container" id="view-root">
+        <div class="loading-state">Đang tải dữ liệu ôn thi...</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- KaTeX -->
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Data modules -->
+  <script src="js/data/matrix.js"></script>
+  <script src="js/data/formulas.js"></script>
+  <script src="js/data/flashcards.js"></script>
+  <script src="js/data/chapter1.js"></script>
+  <script src="js/data/chapter2.js"></script>
+  <script src="js/data/chapter3.js"></script>
+  <script src="js/data/chapter4.js"></script>
+
+  <!-- Core modules -->
+  <script src="js/storage.js"></script>
+  <script src="js/math.js"></script>
+
+  <!-- View modules -->
+  <script src="js/views/dashboard.js"></script>
+  <script src="js/views/theory.js"></script>
+  <script src="js/views/formulas.js"></script>
+  <script src="js/views/flashcards.js"></script>
+  <script src="js/views/practice.js"></script>
+  <script src="js/views/exam.js"></script>
+
+  <!-- App bootstrap -->
+  <script src="js/app.js"></script>
+</body>
+</html>
